@@ -31,8 +31,10 @@ a {
   color: inherit;
 }
 
+/* HEADER */
+
 .header {
-  height: 82px;
+  min-height: 82px;
   padding: 0 7%;
   display: flex;
   justify-content: space-between;
@@ -80,13 +82,14 @@ a {
 nav {
   display: flex;
   align-items: center;
-  gap: 27px;
+  gap: 22px;
 }
 
 nav a {
   font-size: 12px;
   font-weight: 700;
   color: var(--navy);
+  transition: .2s;
 }
 
 nav a:hover {
@@ -108,6 +111,8 @@ nav a:hover {
   color: var(--navy);
   cursor: pointer;
 }
+
+/* ACCUEIL */
 
 .hero {
   min-height: 690px;
@@ -211,6 +216,8 @@ h1 em, h2 em {
   background: #10243b65;
 }
 
+/* SECTIONS */
+
 .section {
   padding: 100px 9%;
 }
@@ -235,6 +242,12 @@ h1 em, h2 em {
   line-height: 1.8;
   color: var(--muted);
 }
+
+.center {
+  text-align: center;
+}
+
+/* PRESENTATION */
 
 .presentation-grid {
   display: grid;
@@ -280,17 +293,15 @@ h1 em, h2 em {
   color: var(--muted);
 }
 
+/* VALEURS */
+
 .values {
   background: var(--navy);
   color: white;
   padding: 90px 9%;
 }
 
-.center {
-  text-align: center;
-}
-
-.values h2, .news-section h2 {
+.values h2 {
   font-size: 40px;
   margin: 15px 0 45px;
 }
@@ -322,6 +333,8 @@ h1 em, h2 em {
   color: #bdc9d6;
 }
 
+/* PROJETS */
+
 .projects {
   background: var(--cream);
 }
@@ -337,6 +350,11 @@ h1 em, h2 em {
   overflow: hidden;
   border-radius: 4px;
   box-shadow: 0 7px 25px #172d480b;
+  transition: transform .3s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
 }
 
 .project-image {
@@ -385,6 +403,8 @@ h1 em, h2 em {
   color: var(--muted);
 }
 
+/* SPORT */
+
 .sport-section {
   min-height: 550px;
   display: flex;
@@ -418,6 +438,8 @@ h1 em, h2 em {
   margin-top: 20px;
 }
 
+/* ULIS */
+
 .inclusion-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -447,6 +469,8 @@ h1 em, h2 em {
   margin-bottom: 17px;
 }
 
+/* VIE SCOLAIRE */
+
 .life {
   background: var(--cream);
 }
@@ -461,6 +485,11 @@ h1 em, h2 em {
   background: white;
   padding: 35px;
   border-left: 3px solid var(--gold);
+  transition: transform .3s;
+}
+
+.life-card:hover {
+  transform: translateY(-4px);
 }
 
 .life-card span {
@@ -489,6 +518,147 @@ h1 em, h2 em {
   margin-top: 25px;
 }
 
+.journal-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #a17e47;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* LE PETIT CAMUS */
+
+.journal-section {
+  background: #f5f0e7;
+  padding: 100px 9%;
+}
+
+.journal-inner {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.journal-text h2 {
+  color: #172d48;
+  font-size: 49px;
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.journal-text h2 em {
+  color: #ad8248;
+}
+
+.journal-text p {
+  color: #697582;
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 20px;
+}
+
+.journal-award {
+  border-left: 4px solid #c9a66b;
+  padding: 15px 20px;
+  margin: 25px 0;
+  background: white;
+}
+
+.journal-award strong,
+.journal-award span {
+  display: block;
+}
+
+.journal-award strong {
+  color: #172d48;
+  font-size: 14px;
+}
+
+.journal-award span {
+  font-size: 11px;
+  color: #74808b;
+  margin-top: 5px;
+}
+
+.journal-cover {
+  background: #183b5b;
+  color: white;
+  padding: 45px 30px;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 15px 15px 0 #c9a66b;
+  transform: rotate(2deg);
+}
+
+.cover-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #e4c78e;
+}
+
+.journal-cover h3 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(45px, 6vw, 75px);
+  line-height: .95;
+  margin: 35px 0 15px;
+}
+
+.journal-cover > span {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.cover-number {
+  margin-top: 45px;
+  font-size: 13px;
+  color: #e4c78e;
+  font-weight: bold;
+}
+
+.cover-bottom {
+  margin-top: 35px;
+  border-top: 1px solid #ffffff50;
+  padding-top: 15px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.journal-archives {
+  margin-top: 70px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.journal-archives h3 {
+  width: 100%;
+  color: #172d48;
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+}
+
+.journal-archives a {
+  background: white;
+  color: #172d48;
+  padding: 15px 20px;
+  border: 1px solid #e5dfd3;
+  font-size: 12px;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.journal-archives a:hover {
+  background: #172d48;
+  color: white;
+}
+
+/* ACTUALITES */
+
 .news-section {
   background: var(--navy);
   color: white;
@@ -497,6 +667,8 @@ h1 em, h2 em {
 
 .news-section h2 {
   color: white;
+  font-size: 40px;
+  margin: 15px 0 45px;
 }
 
 .news-grid {
@@ -537,6 +709,8 @@ h1 em, h2 em {
   margin-top: auto;
 }
 
+/* CONTACT */
+
 .contact-section {
   background: #213c58;
   color: white;
@@ -560,6 +734,8 @@ h1 em, h2 em {
   color: var(--gold);
 }
 
+/* FOOTER */
+
 footer {
   background: #10243b;
   color: white;
@@ -574,7 +750,8 @@ footer {
   gap: 25px;
 }
 
-.footer-inner p, footer small {
+.footer-inner p,
+footer small {
   color: #aab8c7;
   font-size: 11px;
 }
@@ -588,6 +765,33 @@ footer {
 .footer-links a:hover {
   color: var(--gold);
 }
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* RESPONSIVE */
 
 @media(max-width:950px) {
   .header {
@@ -615,7 +819,9 @@ footer {
     display: flex;
   }
 
-  .presentation-grid, .inclusion-grid {
+  .presentation-grid,
+  .inclusion-grid,
+  .journal-inner {
     grid-template-columns: 1fr;
     gap: 40px;
   }
@@ -626,6 +832,19 @@ footer {
 
   .news-grid {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width:750px) {
+  .journal-cover {
+    max-width: 380px;
+    width: 90%;
+    margin: auto;
+  }
+
+  .journal-archives {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
 
@@ -643,7 +862,9 @@ footer {
     padding: 70px 7%;
   }
 
-  .project-grid, .life-grid, .news-grid,
+  .project-grid,
+  .life-grid,
+  .news-grid,
   .contact-inner {
     grid-template-columns: 1fr;
   }
@@ -661,7 +882,16 @@ footer {
     padding: 70px 7%;
   }
 
-  .sport-content h2, .contact-section h2 {
+  .sport-content h2,
+  .contact-section h2 {
+    font-size: 39px;
+  }
+
+  .journal-section {
+    padding: 70px 7%;
+  }
+
+  .journal-text h2 {
     font-size: 39px;
   }
 
@@ -672,25 +902,5 @@ footer {
 
   .footer-links {
     flex-wrap: wrap;
-  }
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity .65s ease, transform .65s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 }
