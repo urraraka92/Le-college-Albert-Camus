@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Actualités | Collège Albert Camus</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <img src="../assets/images/logo-officiel.png" alt="Logo du collège">
+      <span><strong>COLLÈGE ALBERT CAMUS</strong><small>BOIS-COLOMBES</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Ouvrir le menu"
+      aria-expanded="false" aria-controls="main-navigation">☰</button>
+    <nav id="main-navigation" class="main-navigation">
+      <a href="../index.html">Accueil</a>
+      <a href="etablissement.html">Établissement</a>
+      <a href="vie-scolaire.html">Vie scolaire</a>
+      <a class="active" href="actualites.html">Actualités</a>
+      <a href="parents.html">Parents</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-kicker">INFORMER ET PARTAGER</span>
+      <h1>Les actualités du collège</h1>
+      <p>Les projets, événements et informations de la communauté scolaire.</p>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="news-toolbar">
+      <label for="news-search">Rechercher une actualité</label>
+      <input id="news-search" type="search"
+             placeholder="Saisir un mot-clé...">
+      <label for="news-category">Catégorie</label>
+      <select id="news-category">
+        <option value="all">Toutes les catégories</option>
+        <option value="environnement">Environnement</option>
+        <option value="pedagogie">Pédagogie</option>
+        <option value="vie-scolaire">Vie scolaire</option>
+      </select>
+    </div>
+
+    <div class="news-grid" id="news-list">
+      <article class="news-card" data-category="environnement">
+        <div class="news-image news-image-one"><span>ENVIRONNEMENT</span></div>
+        <div class="news-content">
+          <p class="news-date">Publication à confirmer</p>
+          <h2>Les éco-délégués récompensés</h2>
+          <p>Les actions des élèves en faveur du développement durable.</p>
+          <a href="developpement-durable.html">Découvrir le projet →</a>
+        </div>
+      </article>
+
+      <article class="news-card" data-category="pedagogie">
+        <div class="news-image news-image-two"><span>PÉDAGOGIE</span></div>
+        <div class="news-content">
+          <p class="news-date">Projet d'établissement</p>
+          <h2>Les orientations du collège</h2>
+          <p>Les objectifs pédagogiques et éducatifs de l'établissement.</p>
+          <a href="projet-etablissement.html">En savoir plus →</a>
+        </div>
+      </article>
+
+      <article class="news-card" data-category="vie-scolaire">
+        <div class="news-image news-image-three"><span>VIE SCOLAIRE</span></div>
+        <div class="news-content">
+          <p class="news-date">Vie de l'établissement</p>
+          <h2>Les activités et projets</h2>
+          <p>Les initiatives culturelles, sportives et éducatives.</p>
+          <a href="vie-scolaire.html">Découvrir →</a>
+        </div>
+      </article>
+    </div>
+
+    <p id="no-news" hidden>Aucun résultat ne correspond à votre recherche.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-main"><strong>COLLÈGE ALBERT CAMUS</strong></div>
+  <div class="container footer-bottom">© <span id="current-year"></span> Collège Albert Camus</div>
+</footer>
+</body>
+</html>
