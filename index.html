@@ -4,793 +4,341 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="description" content="Bienvenue sur le site du Collège Albert Camus de Bois-Colombes. Retrouvez les informations, actualités, projets et ressources de l'établissement.">
-  <meta name="theme-color" content="#102b50">
-
-  <title>Le-college-Albert-Camus</title>
-
+  <meta name="description" content="Bienvenue au Collège Albert Camus de Bois-Colombes. Découvrez notre établissement, nos projets, nos clubs et notre actualité.">
+  <title>Collège Albert Camus — Bois-Colombes</title>
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+<header class="header">
+  <a href="#accueil" class="brand">
+    <div class="brand-logo">AC</div>
+    <div>
+      <strong>COLLÈGE ALBERT CAMUS</strong>
+      <span>BOIS-COLOMBES · HAUTS-DE-SEINE</span>
+    </div>
+  </a>
 
-  <!-- BANDEAU SUPERIEUR -->
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <span>Académie de Versailles</span>
-      <div>
-        <a href="#familles">Parents</a>
-        <a href="#eleves">Élèves</a>
-        <a href="#contact">Nous contacter</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+    ☰
+  </button>
+
+  <nav id="navigation">
+    <a href="#accueil">Accueil</a>
+    <a href="#etablissement">Le collège</a>
+    <a href="#projets">Nos projets</a>
+    <a href="#vie-scolaire">Vie scolaire</a>
+    <a href="#actualites">Actualités</a>
+    <a href="#contact" class="nav-contact">Nous contacter</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ACCUEIL -->
+<section class="hero" id="accueil">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="eyebrow">ÉTABLISSEMENT PUBLIC · ACADÉMIE DE VERSAILLES</span>
+    <h1>Bienvenue au<br><em>Collège Albert Camus.</em></h1>
+    <p>
+      Un collège où chacun construit son avenir,
+      développe ses talents et apprend à vivre ensemble.
+    </p>
+    <div class="hero-buttons">
+      <a href="#etablissement" class="btn-primary">Découvrir le collège</a>
+      <a href="#actualites" class="btn-outline">Nos actualités ↗</a>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <span>27 rue Pasteur · 92270 Bois-Colombes</span>
+    <span>Apprendre · Partager · Réussir</span>
+  </div>
+</section>
+
+<!-- PRESENTATION -->
+<section class="section presentation" id="etablissement">
+  <div class="section-heading">
+    <span class="eyebrow dark">NOTRE ÉTABLISSEMENT</span>
+    <h2>Un lieu pour apprendre,<br><em>grandir et réussir.</em></h2>
+  </div>
+
+  <div class="presentation-grid">
+    <div class="presentation-text">
+      <p>
+        Situé au cœur de Bois-Colombes, dans les Hauts-de-Seine,
+        le Collège Albert Camus accueille les élèves dans un cadre
+        consacré aux apprentissages, à la culture et à l'épanouissement.
+      </p>
+      <p>
+        Reconstruit en 2013, l'établissement dispose de locaux
+        spacieux et d'un environnement favorable au travail collectif.
+      </p>
+      <p>
+        Notre ambition est de garantir la réussite de tous les élèves,
+        de favoriser l'inclusion et de former des citoyens éclairés.
+      </p>
+      <a href="https://clg-camus-bois-colombes.ac-versailles.fr/"
+         class="text-link" target="_blank">
+        Site institutionnel ↗
+      </a>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <strong>670</strong>
+        <span>Élèves environ</span>
+      </div>
+      <div class="stat">
+        <strong>23</strong>
+        <span>Classes</span>
+      </div>
+      <div class="stat">
+        <strong>2013</strong>
+        <span>Reconstruction du collège</span>
+      </div>
+      <div class="stat">
+        <strong>ULIS</strong>
+        <span>Dispositif inclusif</span>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- EN-TETE -->
-  <header class="site-header" id="haut">
-    <div class="container header-inner">
+<!-- VALEURS -->
+<section class="values">
+  <div class="section-heading center">
+    <span class="eyebrow">NOTRE AMBITION</span>
+    <h2>Les valeurs qui nous rassemblent.</h2>
+  </div>
 
-      <a class="identity" href="#accueil" aria-label="Accueil du Collège Albert Camus">
-        <img src="logo-college.png"
-             alt="Logo officiel du Collège Albert Camus"
-             class="school-logo">
-        <span class="identity-text">
-          <strong>COLLÈGE ALBERT CAMUS</strong>
-          <small>BOIS-COLOMBES</small>
-        </span>
-      </a>
+  <div class="value-grid">
+    <article>
+      <div class="value-icon">01</div>
+      <h3>La réussite</h3>
+      <p>Accompagner chaque élève et garantir l'égalité des chances.</p>
+    </article>
+    <article>
+      <div class="value-icon">02</div>
+      <h3>Le respect</h3>
+      <p>Construire un environnement serein, solidaire et bienveillant.</p>
+    </article>
+    <article>
+      <div class="value-icon">03</div>
+      <h3>L'inclusion</h3>
+      <p>Reconnaître les besoins et les capacités de chacun.</p>
+    </article>
+    <article>
+      <div class="value-icon">04</div>
+      <h3>L'ouverture</h3>
+      <p>Découvrir la culture, le monde et la citoyenneté.</p>
+    </article>
+  </div>
+</section>
 
-      <button class="menu-toggle"
-              aria-label="Ouvrir le menu"
-              aria-expanded="false"
-              aria-controls="main-navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+<!-- PROJETS -->
+<section class="section projects" id="projets">
+  <div class="section-heading">
+    <span class="eyebrow dark">PÉDAGOGIE ET PROJETS</span>
+    <h2>Un collège qui fait<br><em>vivre les idées.</em></h2>
+    <p>La vie du collège ne se limite pas aux cours. Les projets permettent aux élèves d'explorer, de créer et de s'engager.</p>
+  </div>
 
-      <nav class="main-navigation" id="main-navigation"
-           aria-label="Navigation principale">
+  <div class="project-grid">
 
-        <a href="#accueil" class="nav-link active">Accueil</a>
-
-        <div class="nav-group">
-          <button class="nav-link dropdown-trigger"
-                  aria-expanded="false">
-            L'établissement <span class="chevron">⌄</span>
-          </button>
-          <div class="dropdown-menu">
-            <a href="#etablissement">Présentation</a>
-            <a href="#projet">Projet d'établissement</a>
-            <a href="#equipe">Équipe éducative</a>
-            <a href="#ulis">Dispositif ULIS</a>
-          </div>
-        </div>
-
-        <div class="nav-group">
-          <button class="nav-link dropdown-trigger"
-                  aria-expanded="false">
-            Vie du collège <span class="chevron">⌄</span>
-          </button>
-          <div class="dropdown-menu">
-            <a href="#pedagogie">Pédagogie</a>
-            <a href="#vie-scolaire">Vie scolaire</a>
-            <a href="#sport">Sport et activités</a>
-            <a href="#cdi">CDI et culture</a>
-          </div>
-        </div>
-
-        <a href="#actualites" class="nav-link">Actualités</a>
-        <a href="#agenda" class="nav-link">Agenda</a>
-
-        <a href="#familles" class="nav-cta">Espace familles ↗</a>
-
-      </nav>
-    </div>
-  </header>
-
-  <main id="contenu">
-
-    <!-- ACCUEIL -->
-    <section class="hero" id="accueil">
-      <div class="hero-background"></div>
-
-      <div class="container hero-layout">
-
-        <div class="hero-content">
-          <div class="hero-label">
-            <span class="status-dot"></span>
-            COLLÈGE PUBLIC · BOIS-COLOMBES
-          </div>
-
-          <h1>
-            Apprendre,<br>
-            <span>comprendre</span><br>
-            et réussir ensemble.
-          </h1>
-
-          <p>
-            Bienvenue au Collège Albert Camus. Un établissement
-            qui accompagne les élèves dans leurs apprentissages,
-            leur autonomie et leur ouverture sur le monde.
-          </p>
-
-          <div class="hero-buttons">
-            <a href="#etablissement" class="button button-white">
-              Découvrir le collège <span>→</span>
-            </a>
-            <a href="#actualites" class="button button-transparent">
-              Nos actualités
-            </a>
-          </div>
-
-          <div class="hero-bottom-note">
-            <span>01</span>
-            <span>Un lieu d'apprentissage et de citoyenneté</span>
-          </div>
-        </div>
-
-        <div class="hero-side">
-          <div class="hero-emblem">
-            <span class="emblem-top">COLLÈGE</span>
-            <strong>AC</strong>
-            <span class="emblem-bottom">ALBERT CAMUS</span>
-          </div>
-          <p>Une communauté éducative engagée pour la réussite de tous.</p>
-        </div>
-
+    <article class="project-card large">
+      <div class="project-image theater"></div>
+      <div class="project-content">
+        <span class="tag">ARTS ET CULTURE</span>
+        <h3>Le théâtre et les arts</h3>
+        <p>Les projets artistiques permettent aux élèves de développer leur expression, leur créativité et leur confiance. Le projet d'établissement prévoit notamment des classes à projet artistique.</p>
       </div>
+    </article>
 
-      <div class="hero-bottom-line"></div>
-    </section>
-
-    <!-- CHIFFRES -->
-    <section class="numbers-section">
-      <div class="container numbers-grid">
-
-        <article class="number-item">
-          <span class="number-value">670</span>
-          <span class="number-label">Élèves environ</span>
-        </article>
-
-        <article class="number-item">
-          <span class="number-value">23</span>
-          <span class="number-label">Classes</span>
-        </article>
-
-        <article class="number-item">
-          <span class="number-value">ULIS</span>
-          <span class="number-label">Dispositif inclusif</span>
-        </article>
-
-        <article class="number-item">
-          <span class="number-value">2023–27</span>
-          <span class="number-label">Projet d'établissement</span>
-        </article>
-
+    <article class="project-card">
+      <div class="project-image reading"></div>
+      <div class="project-content">
+        <span class="tag">LECTURE</span>
+        <h3>Le Quart d'Heure Lecture</h3>
+        <p>Un temps dédié à la lecture pour développer le plaisir de lire et la curiosité littéraire.</p>
       </div>
-      <p class="container data-note">
-        Données indicatives issues des informations publiques de l'établissement.
-        À confirmer avant publication.
+    </article>
+
+    <article class="project-card">
+      <div class="project-image environment"></div>
+      <div class="project-content">
+        <span class="tag">ENVIRONNEMENT</span>
+        <h3>Les éco-délégués</h3>
+        <p>Tri du papier, sensibilisation et actions concrètes pour protéger notre environnement.</p>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <div class="project-image citizenship"></div>
+      <div class="project-content">
+        <span class="tag">CITOYENNETÉ</span>
+        <h3>Le CVC</h3>
+        <p>Le Conseil de la Vie Collégienne permet aux élèves de participer à la vie et aux projets de leur établissement.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- SPORT -->
+<section class="sport-section" id="sport">
+  <div class="sport-content">
+    <span class="eyebrow">SPORT · ASSOCIATION SPORTIVE</span>
+    <h2>L'AS de Camus.<br><em>Ensemble, plus loin.</em></h2>
+    <p>
+      L'Association Sportive permet aux élèves de pratiquer
+      des activités sportives, de progresser et de représenter
+      le collège lors des rencontres et compétitions scolaires.
+    </p>
+    <p>
+      Les élèves du collège ont notamment participé au
+      championnat académique d'escalade en 2026.
+    </p>
+    <a href="https://clg-camus-bois-colombes.ac-versailles.fr/"
+       class="btn-primary" target="_blank">
+      Découvrir les actualités sportives ↗
+    </a>
+  </div>
+</section>
+
+<!-- INCLUSION -->
+<section class="section inclusion" id="ulis">
+  <div class="inclusion-grid">
+    <div class="inclusion-image"></div>
+    <div>
+      <span class="eyebrow dark">ÉCOLE INCLUSIVE</span>
+      <h2>ULIS.<br><em>Chaque élève compte.</em></h2>
+      <p>
+        Le dispositif ULIS accompagne les élèves qui ont besoin
+        d'un enseignement adapté et de modalités particulières
+        d'accompagnement.
       </p>
-    </section>
-
-    <!-- PRESENTATION -->
-    <section class="section section-white" id="etablissement">
-      <div class="container">
-
-        <div class="section-heading reveal">
-          <div>
-            <span class="section-kicker">DÉCOUVRIR LE COLLÈGE</span>
-            <h2>Un établissement,<br><span>des ambitions.</span></h2>
-          </div>
-
-          <p>
-            Le Collège Albert Camus place les apprentissages,
-            l'accompagnement et l'épanouissement des élèves
-            au cœur de son action éducative.
-          </p>
-        </div>
-
-        <div class="presentation-grid">
-
-          <div class="presentation-main reveal">
-            <div class="presentation-number">01 / NOTRE IDENTITÉ</div>
-            <h3>Construire le parcours de chaque élève.</h3>
-            <p>
-              Le collège est un lieu de transmission des savoirs,
-              de découverte, de rencontres et de construction
-              personnelle. Chaque élève doit pouvoir y développer
-              ses compétences et préparer son avenir.
-            </p>
-            <a href="#projet" class="text-link">
-              Découvrir notre projet d'établissement →
-            </a>
-          </div>
-
-          <div class="presentation-aside">
-            <article class="mini-card reveal">
-              <span class="mini-icon">01</span>
-              <h3>Exigence et réussite</h3>
-              <p>Accompagner les élèves dans leurs apprentissages.</p>
-            </article>
-
-            <article class="mini-card reveal">
-              <span class="mini-icon">02</span>
-              <h3>Respect et inclusion</h3>
-              <p>Faire vivre une communauté attentive à chacun.</p>
-            </article>
-
-            <article class="mini-card reveal">
-              <span class="mini-icon">03</span>
-              <h3>Ouverture culturelle</h3>
-              <p>Encourager la curiosité et l'engagement.</p>
-            </article>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJET -->
-    <section class="section section-blue" id="projet">
-      <div class="container">
-
-        <div class="section-heading reveal">
-          <div>
-            <span class="section-kicker">NOTRE PROJET</span>
-            <h2>Donner à chacun<br><span>les moyens de réussir.</span></h2>
-          </div>
-
-          <p>
-            Le projet d'établissement 2023–2027 fixe des orientations
-            éducatives et pédagogiques pour accompagner les élèves.
-          </p>
-        </div>
-
-        <div class="project-grid">
-
-          <article class="project-card reveal">
-            <span class="project-index">AXE 01</span>
-            <div class="project-line"></div>
-            <h3>Réussite de tous</h3>
-            <p>
-              Favoriser les apprentissages, accompagner les besoins
-              et encourager la progression de chaque élève.
-            </p>
-          </article>
-
-          <article class="project-card reveal">
-            <span class="project-index">AXE 02</span>
-            <div class="project-line"></div>
-            <h3>Inclusion</h3>
-            <p>
-              Développer un environnement scolaire accessible,
-              respectueux et adapté aux besoins des élèves.
-            </p>
-          </article>
-
-          <article class="project-card reveal">
-            <span class="project-index">AXE 03</span>
-            <div class="project-line"></div>
-            <h3>Ouverture et citoyenneté</h3>
-            <p>
-              Encourager les projets collectifs, culturels,
-              sportifs et citoyens.
-            </p>
-          </article>
-
-        </div>
-
-        <div class="document-banner reveal">
-          <div>
-            <span class="section-kicker">DOCUMENT OFFICIEL</span>
-            <h3>Projet d'établissement 2023–2027</h3>
-            <p>Consulter le document de référence publié par le collège.</p>
-          </div>
-          <a href="https://clg-camus-bois-colombes.ac-versailles.fr/"
-             target="_blank" rel="noopener"
-             class="button button-white">
-            Consulter le site officiel ↗
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- EQUIPE -->
-    <section class="section section-white" id="equipe">
-      <div class="container">
-
-        <div class="section-heading reveal">
-          <div>
-            <span class="section-kicker">LA COMMUNAUTÉ ÉDUCATIVE</span>
-            <h2>Une équipe au service<br><span>des élèves.</span></h2>
-          </div>
-          <p>
-            Enseignants, personnels éducatifs, administratifs
-            et techniques contribuent au fonctionnement
-            et à la vie de l'établissement.
-          </p>
-        </div>
-
-        <div class="team-grid">
-          <article class="team-card reveal">
-            <span class="team-symbol">01</span>
-            <h3>Direction</h3>
-            <p>Organisation et pilotage de l'établissement.</p>
-          </article>
-
-          <article class="team-card reveal">
-            <span class="team-symbol">02</span>
-            <h3>Enseignement</h3>
-            <p>Transmission des connaissances et accompagnement pédagogique.</p>
-          </article>
-
-          <article class="team-card reveal">
-            <span class="team-symbol">03</span>
-            <h3>Vie scolaire</h3>
-            <p>Suivi des élèves et accompagnement au quotidien.</p>
-          </article>
-
-          <article class="team-card reveal">
-            <span class="team-symbol">04</span>
-            <h3>Personnels</h3>
-            <p>Accueil, administration et services de l'établissement.</p>
-          </article>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ULIS -->
-    <section class="section section-light" id="ulis">
-      <div class="container ulis-layout">
-
-        <div class="ulis-visual reveal">
-          <div class="ulis-visual-inner">
-            <span>INCLUSION</span>
-            <strong>ULIS</strong>
-            <small>UN PARCOURS ADAPTÉ</small>
-          </div>
-        </div>
-
-        <div class="ulis-content reveal">
-          <span class="section-kicker">ACCOMPAGNEMENT</span>
-          <h2>Une école<br><span>ouverte à chacun.</span></h2>
-          <p>
-            Le dispositif ULIS contribue à l'inclusion scolaire.
-            Il permet de proposer des modalités d'accompagnement
-            adaptées et de favoriser la participation des élèves
-            à la vie de l'établissement.
-          </p>
-          <a href="https://clg-camus-bois-colombes.ac-versailles.fr/"
-             target="_blank" rel="noopener" class="text-link">
-            En savoir plus sur le dispositif →
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- PEDAGOGIE -->
-    <section class="section section-white" id="pedagogie">
-      <div class="container">
-
-        <div class="section-heading reveal">
-          <div>
-            <span class="section-kicker">APPRENDRE AU COLLÈGE</span>
-            <h2>Des apprentissages<br><span>pour construire l'avenir.</span></h2>
-          </div>
-          <p>
-            Le parcours au collège permet de développer les savoirs,
-            les méthodes de travail, l'autonomie et l'esprit critique.
-          </p>
-        </div>
-
-        <div class="subject-grid">
-          <article class="subject-card reveal">
-            <span>01</span>
-            <h3>Langues et lettres</h3>
-            <p>Lire, écrire, communiquer et découvrir les cultures.</p>
-          </article>
-
-          <article class="subject-card reveal">
-            <span>02</span>
-            <h3>Sciences</h3>
-            <p>Observer, expérimenter et comprendre le monde.</p>
-          </article>
-
-          <article class="subject-card reveal">
-            <span>03</span>
-            <h3>Arts et culture</h3>
-            <p>Créer, s'exprimer et développer sa sensibilité.</p>
-          </article>
-
-          <article class="subject-card reveal">
-            <span>04</span>
-            <h3>Histoire et citoyenneté</h3>
-            <p>Comprendre la société et exercer son esprit critique.</p>
-          </article>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- VIE SCOLAIRE -->
-    <section class="section section-blue" id="vie-scolaire">
-      <div class="container">
-
-        <div class="section-heading reveal">
-          <div>
-            <span class="section-kicker">AU QUOTIDIEN</span>
-            <h2>La vie au collège.</h2>
-          </div>
-          <p>
-            La vie scolaire participe à l'accompagnement des élèves,
-            au respect du cadre collectif et au climat scolaire.
-          </p>
-        </div>
-
-        <div class="life-grid">
-
-          <article class="life-card reveal">
-            <div class="life-card-number">01</div>
-            <h3>Règlement intérieur</h3>
-            <p>Les règles de fonctionnement et de vie collective.</p>
-            <a href="https://clg-camus-bois-colombes.ac-versailles.fr/"
-               target="_blank" rel="noopener">Informations officielles →</a>
-          </article>
-
-          <article class="life-card reveal">
-            <div class="life-card-number">02</div>
-            <h3>Restauration</h3>
-            <p>Informations relatives au service de restauration scolaire.</p>
-            <a href="#contact">Contacter le collège →</a>
-          </article>
-
-          <article class="life-card reveal" id="sport">
-            <div class="life-card-number">03</div>
-            <h3>Association sportive</h3>
-            <p>Découvrir les activités physiques et sportives proposées.</p>
-            <a href="https://clg-camus-bois-colombes.ac-versailles.fr/"
-               target="_blank" rel="noopener">En savoir plus →</a>
-          </article>
-
-          <article class="life-card reveal" id="cdi">
-            <div class="life-card-number">04</div>
-            <h3>CDI et culture</h3>
-            <p>Lecture, documentation, recherche et projets culturels.</p>
-            <a href="#actualites">Voir les projets →</a>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ACTUALITES -->
-    <section class="section section-white" id="actualites">
-      <div class="container">
-
-        <div class="news-heading reveal">
-          <div>
-            <span class="section-kicker">À LA UNE</span>
-            <h2>Les actualités<br><span>de l'établissement.</span></h2>
-          </div>
-          <a href="https://clg-camus-bois-colombes.ac-versailles.fr/"
-             target="_blank" rel="noopener" class="text-link">
-            Toutes les publications officielles →
-          </a>
-        </div>
-
-        <div class="news-grid">
-
-          <article class="news-card news-featured reveal">
-            <div class="news-image news-image-one">
-              <span>ENVIRONNEMENT</span>
-            </div>
-            <div class="news-body">
-              <span class="news-meta">Publication du collège</span>
-              <h3>Les éco-délégués récompensés</h3>
-              <p>
-                Les initiatives menées par les élèves en faveur
-                du développement durable ont été distinguées.
-              </p>
-              <a href="https://clg-camus-bois-colombes.ac-versailles.fr/"
-                 target="_blank" rel="noopener">Lire l'article officiel →</a>
-            </div>
-          </article>
-
-          <article class="news-card reveal">
-            <div class="news-image news-image-two">
-              <span>PROJET ÉDUCATIF</span>
-            </div>
-            <div class="news-body">
-              <span class="news-meta">Projet d'établissement</span>
-              <h3>La réussite de tous les élèves</h3>
-              <p>
-                Les grandes orientations pédagogiques et éducatives
-                de l'établissement.
-              </p>
-              <a href="#projet">Découvrir le projet →</a>
-            </div>
-          </article>
-
-          <article class="news-card reveal">
-            <div class="news-image news-image-three">
-              <span>VIE DU COLLÈGE</span>
-            </div>
-            <div class="news-body">
-              <span class="news-meta">Activités et initiatives</span>
-              <h3>Les projets des élèves</h3>
-              <p>
-                Des activités culturelles, sportives et citoyennes
-                au fil de l'année scolaire.
-              </p>
-              <a href="https://clg-camus-bois-colombes.ac-versailles.fr/"
-                 target="_blank" rel="noopener">Voir les publications →</a>
-            </div>
-          </article>
-
-        </div>
-
-        <p class="editorial-note">
-          Les actualités ci-dessus sont des aperçus éditoriaux.
-          Les articles et leurs dates doivent être reliés aux publications
-          originales et validés avant publication.
-        </p>
-
-      </div>
-    </section>
-
-    <!-- AGENDA -->
-    <section class="section section-light" id="agenda">
-      <div class="container agenda-layout">
-
-        <div class="agenda-intro reveal">
-          <span class="section-kicker">TEMPS FORTS</span>
-          <h2>L'agenda<br><span>du collège.</span></h2>
-          <p>
-            Retrouvez les événements, les rendez-vous et les
-            informations importantes de la vie scolaire.
-          </p>
-          <a href="https://clg-camus-bois-colombes.ac-versailles.fr/"
-             target="_blank" rel="noopener" class="text-link">
-            Consulter l'agenda officiel →
-          </a>
-        </div>
-
-        <div class="agenda-empty reveal">
-          <div class="agenda-calendar-icon">▦</div>
-          <h3>Consultez les dates officielles</h3>
-          <p>
-            Les réunions, sorties et événements doivent être vérifiés
-            auprès de l'établissement avant leur affichage.
-          </p>
-          <a class="button button-primary"
-             href="https://clg-camus-bois-colombes.ac-versailles.fr/"
-             target="_blank" rel="noopener">
-            Ouvrir le calendrier officiel
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- FAMILLES -->
-    <section class="section family-section" id="familles">
-      <div class="container family-layout">
-
-        <div class="family-content reveal">
-          <span class="section-kicker">ESPACE FAMILLES</span>
-          <h2>Accompagner<br><span>la scolarité.</span></h2>
-          <p>
-            Retrouvez les informations utiles aux familles
-            et les liens vers les services numériques de l'établissement.
-          </p>
-          <a class="button button-white"
-             href="https://clg-camus-bois-colombes.ac-versailles.fr/"
-             target="_blank" rel="noopener">
-            Accéder aux ressources officielles ↗
-          </a>
-        </div>
-
-        <div class="family-links reveal">
-          <a href="https://clg-camus-bois-colombes.ac-versailles.fr/"
-             target="_blank" rel="noopener">
-            <span>01</span>
-            <strong>Informations aux familles</strong>
-            <span class="link-arrow">↗</span>
-          </a>
-
-          <a href="https://clg-camus-bois-colombes.ac-versailles.fr/"
-             target="_blank" rel="noopener">
-            <span>02</span>
-            <strong>Pronote et suivi scolaire</strong>
-            <span class="link-arrow">↗</span>
-          </a>
-
-          <a href="https://clg-camus-bois-colombes.ac-versailles.fr/"
-             target="_blank" rel="noopener">
-            <span>03</span>
-            <strong>Documents administratifs</strong>
-            <span class="link-arrow">↗</span>
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ELEVES -->
-    <section class="section section-white" id="eleves">
-      <div class="container students-layout">
-
-        <div class="section-heading reveal">
-          <span class="section-kicker">ESPACE ÉLÈVES</span>
-          <h2>Être acteur<br><span>de sa scolarité.</span></h2>
-          <p>
-            Des ressources pour apprendre, s'informer,
-            développer son autonomie et préparer son avenir.
-          </p>
-        </div>
-
-        <div class="students-grid">
-          <a class="student-card reveal" href="#pedagogie">
-            <span>01</span>
-            <strong>Les enseignements</strong>
-            <small>Découvrir les apprentissages →</small>
-          </a>
-
-          <a class="student-card reveal" href="#cdi">
-            <span>02</span>
-            <strong>Le CDI</strong>
-            <small>Lecture et documentation →</small>
-          </a>
-
-          <a class="student-card reveal" href="#sport">
-            <span>03</span>
-            <strong>Les activités sportives</strong>
-            <small>Découvrir l'association sportive →</small>
-          </a>
-
-          <a class="student-card reveal" href="#projet">
-            <span>04</span>
-            <strong>Orientation et avenir</strong>
-            <small>Construire son parcours →</small>
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section contact-section" id="contact">
-      <div class="container">
-
-        <div class="section-heading reveal">
-          <div>
-            <span class="section-kicker">NOUS CONTACTER</span>
-            <h2>Restons en contact.</h2>
-          </div>
-          <p>
-            Pour toute demande concernant la scolarité,
-            les démarches ou la vie de l'établissement,
-            contactez directement le collège.
-          </p>
-        </div>
-
-        <div class="contact-grid">
-
-          <div class="contact-information reveal">
-            <span class="contact-label">COORDONNÉES PUBLIQUES</span>
-            <h3>Collège Albert Camus</h3>
-
-            <div class="contact-row">
-              <span class="contact-icon">⌖</span>
-              <div>
-                <small>ADRESSE</small>
-                <p>27 rue Pasteur<br>92270 Bois-Colombes</p>
-              </div>
-            </div>
-
-            <div class="contact-row">
-              <span class="contact-icon">☎</span>
-              <div>
-                <small>TÉLÉPHONE</small>
-                <p><a href="tel:+33155669070">01 55 66 90 70</a></p>
-              </div>
-            </div>
-
-            <div class="contact-row">
-              <span class="contact-icon">✉</span>
-              <div>
-                <small>COURRIEL</small>
-                <p>
-                  <a href="mailto:0921779J@ac-versailles.fr">
-                    0921779J@ac-versailles.fr
-                  </a>
-                </p>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="contact-map reveal">
-            <div class="map-placeholder">
-              <span>BOIS-COLOMBES</span>
-              <strong>Collège Albert Camus</strong>
-              <p>27 rue Pasteur, 92270 Bois-Colombes</p>
-              <a href="https://www.google.com/maps/search/?api=1&query=College+Albert+Camus+Bois-Colombes"
-                 target="_blank" rel="noopener" class="button button-primary">
-                Voir l'itinéraire ↗
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- PIED DE PAGE -->
-  <footer class="site-footer">
-    <div class="container">
-
-      <div class="footer-main">
-
-        <div class="footer-brand">
-          <strong>COLLÈGE ALBERT CAMUS</strong>
-          <p>Bois-Colombes · Académie de Versailles</p>
-          <p>Un établissement au service de la réussite des élèves.</p>
-        </div>
-
-        <div class="footer-column">
-          <h3>Établissement</h3>
-          <a href="#etablissement">Présentation</a>
-          <a href="#projet">Projet d'établissement</a>
-          <a href="#equipe">Équipe éducative</a>
-          <a href="#ulis">Dispositif ULIS</a>
-        </div>
-
-        <div class="footer-column">
-          <h3>Vie du collège</h3>
-          <a href="#pedagogie">Pédagogie</a>
-          <a href="#vie-scolaire">Vie scolaire</a>
-          <a href="#sport">Association sportive</a>
-          <a href="#actualites">Actualités</a>
-        </div>
-
-        <div class="footer-column">
-          <h3>Informations</h3>
-          <a href="#familles">Parents</a>
-          <a href="#eleves">Élèves</a>
-          <a href="#agenda">Agenda</a>
-          <a href="#contact">Contact</a>
-        </div>
-
-      </div>
-
-      <div class="footer-bottom">
-        <p>© <span id="current-year"></span> Collège Albert Camus.</p>
-        <a href="https://clg-camus-bois-colombes.ac-versailles.fr/"
-           target="_blank" rel="noopener">
-          Site officiel actuel ↗
-        </a>
-        <a href="#haut">Retour en haut ↑</a>
-      </div>
-
+      <p>
+        L'inclusion, la participation à la vie collective et
+        l'accompagnement individualisé sont au cœur de cette démarche.
+      </p>
+      <a href="https://clg-camus-bois-colombes.ac-versailles.fr/"
+         class="text-link" target="_blank">
+        Informations sur l'établissement ↗
+      </a>
     </div>
-  </footer>
+  </div>
+</section>
 
+<!-- VIE SCOLAIRE -->
+<section class="section life" id="vie-scolaire">
+  <div class="section-heading">
+    <span class="eyebrow dark">LA VIE À CAMUS</span>
+    <h2>Des talents, des rencontres<br><em>et des engagements.</em></h2>
+  </div>
+
+  <div class="life-grid">
+    <article class="life-card">
+      <span>01 / CULTURE</span>
+      <h3>Les clubs du collège</h3>
+      <p>Les activités culturelles et les clubs du temps méridien participent à la richesse de la vie scolaire.</p>
+    </article>
+    <article class="life-card">
+      <span>02 / MUSIQUE</span>
+      <h3>K'Muzic</h3>
+      <p>Le groupe musical du collège et les projets artistiques donnent une place à la créativité des élèves.</p>
+    </article>
+    <article class="life-card">
+      <span>03 / ENGAGEMENT</span>
+      <h3>Les éco-délégués</h3>
+      <p>Des élèves mobilisés autour du développement durable et de la responsabilité collective.</p>
+    </article>
+    <article class="life-card">
+      <span>04 / SOLIDARITÉ</span>
+      <h3>Le vivre-ensemble</h3>
+      <p>Actions citoyennes, prévention du harcèlement et respect des différences.</p>
+    </article>
+  </div>
+  <p class="notice">Les activités proposées et les inscriptions sont susceptibles d'évoluer selon l'année scolaire.</p>
+</section>
+
+<!-- ACTUALITES -->
+<section class="news-section" id="actualites">
+  <div class="section-heading">
+    <span class="eyebrow">LA VIE DE L'ÉTABLISSEMENT</span>
+    <h2>Les actualités du collège.</h2>
+  </div>
+
+  <div class="news-grid">
+    <article class="news-card">
+      <span class="tag">ENVIRONNEMENT</span>
+      <h3>Les éco-délégués récompensés</h3>
+      <p>Trois actions du collège ont reçu des médailles d'argent aux mEDDailles du développement durable des Hauts-de-Seine.</p>
+      <a href="https://clg-camus-bois-colombes.ac-versailles.fr/" target="_blank">Lire l'article ↗</a>
+    </article>
+    <article class="news-card">
+      <span class="tag">SPORT</span>
+      <h3>Camus au championnat académique d'escalade</h3>
+      <p>Les élèves ont représenté le collège lors du championnat académique en mai 2026.</p>
+      <a href="https://clg-camus-bois-colombes.ac-versailles.fr/" target="_blank">Lire l'article ↗</a>
+    </article>
+    <article class="news-card">
+      <span class="tag">VIE SCOLAIRE</span>
+      <h3>Les projets des éco-délégués</h3>
+      <p>Podcasts, sensibilisation et initiatives autour du développement durable.</p>
+      <a href="https://clg-camus-bois-colombes.ac-versailles.fr/" target="_blank">Lire l'article ↗</a>
+    </article>
+  </div>
+
+  <div class="center">
+    <a href="https://clg-camus-bois-colombes.ac-versailles.fr/"
+       class="btn-primary" target="_blank">
+      Toutes les actualités officielles ↗
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div>
+      <span class="eyebrow">NOUS TROUVER</span>
+      <h2>Collège Albert Camus.</h2>
+      <p>27 rue Pasteur<br>92270 Bois-Colombes<br>Hauts-de-Seine</p>
+    </div>
+    <div class="contact-details">
+      <p><strong>Téléphone</strong><br>01 55 66 90 70</p>
+      <p><strong>Courriel</strong><br>
+        <a href="mailto:0921779J@ac-versailles.fr">0921779J@ac-versailles.fr</a>
+      </p>
+      <a class="btn-primary" href="https://clg-camus-bois-colombes.ac-versailles.fr/" target="_blank">
+        Site institutionnel ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong>COLLÈGE ALBERT CAMUS</strong>
+      <p>Bois-Colombes · Académie de Versailles</p>
+    </div>
+    <div class="footer-links">
+      <a href="#accueil">Accueil</a>
+      <a href="#projets">Projets</a>
+      <a href="#actualites">Actualités</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <small>Maquette de site institutionnel · <span id="year"></span></small>
+  </div>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
