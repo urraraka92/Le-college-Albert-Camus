@@ -1,35 +1,14 @@
 
-"use strict";
-
 document.addEventListener("DOMContentLoaded", () => {
 
-  /* ======================================
-     ANNÉE AUTOMATIQUE
-  ====================================== */
-
-  const yearElements = document.querySelectorAll("#current-year");
-
-  yearElements.forEach((element) => {
-    element.textContent = new Date().getFullYear();
-  });
-
-
-  /* ======================================
-     MENU MOBILE ACCESSIBLE
-  ====================================== */
+  // --------------------------------
+  // MENU MOBILE
+  // --------------------------------
 
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector(".main-navigation");
 
   if (menuButton && navigation) {
-
-    const closeMenu = () => {
-      navigation.classList.remove("open");
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute("aria-label", "Ouvrir le menu");
-      menuButton.textContent = "☰";
-    };
-
     menuButton.addEventListener("click", () => {
       const isOpen = navigation.classList.toggle("open");
 
@@ -38,50 +17,46 @@ document.addEventListener("DOMContentLoaded", () => {
         "aria-label",
         isOpen ? "Fermer le menu" : "Ouvrir le menu"
       );
-
-      menuButton.textContent = isOpen ? "✕" : "☰";
     });
 
     navigation.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMenu);
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeMenu();
-        menuButton.focus();
-      }
-    });
-
-    document.addEventListener("click", (event) => {
-      if (
-        !navigation.contains(event.target) &&
-        !menuButton.contains(event.target)
-      ) {
-        closeMenu();
-      }
+      link.addEventListener("click", () => {
+        navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Ouvrir le menu");
+      });
     });
   }
 
+  // --------------------------------
+  // SOUS-MENUS
+  // --------------------------------
 
-  /* ======================================
-     ANIMATIONS AU DÉFILEMENT
-  ====================================== */
+  const dropdownButtons = document.querySelectorAll(".dropdown-trigger");
 
-  const revealElements = document.querySelectorAll(
-    ".section-heading, .intro-main, .intro-stats, .feature-card, .news-card, .contact-summary"
-  );
+  dropdownButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const parent = button.closest(".nav-group");
+      const isOpen = parent.classList.toggle("dropdown-open");
 
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
+      button.setAttribute("aria-expanded", String(isOpen));
 
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    revealElements.forEach((element) => {
-      element.classList.add("visible");
+      dropdownButtons.forEach((otherButton) => {
+        if (otherButton !== button) {
+          otherButton.closest(".nav-group").classList.remove("dropdown-open");
+          otherButton.setAttribute("aria-expanded", "false");
+        }
+      });
     });
-  } else {
+  });
 
+  // --------------------------------
+  // ANIMATIONS AU DEFILEMENT
+  // --------------------------------
+
+  const revealElements = document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries, currentObserver) => {
         entries.forEach((entry) => {
@@ -98,75 +73,97 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     revealElements.forEach((element) => {
-      element.classList.add("reveal");
       observer.observe(element);
     });
+  } else {
+    revealElements.forEach((element) => {
+      element.classList.add("visible");
+    });
   }
 
+  // --------------------------------
+  // ANNEE AUTOMATIQUE
+  // --------------------------------
 
-  /* ======================================
-     RECHERCHE ET FILTRES ACTUALITÉS
-  ====================================== */
+  const year = document.getElementById("current-year");
 
-  const searchInput = document.querySelector("#news-search");
-  const categorySelect = document.querySelector("#news-category");
-  const newsCards = document.querySelectorAll("#news-list .news-card");
-  const noNewsMessage = document.querySelector("#no-news");
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
 
-  function filterNews() {
+  // --------------------------------
+  // LIEN ACTIF DANS LA NAVIGATION
+  // --------------------------------
 
-    if (!searchInput || !categorySelect || !newsCards.length) {
-      return;
+  const sections = document.querySelectorAll("main section[id]");
+  const navLinks = document.querySelectorAll(
+    '.main-navigation a[href^="#"]'
+  );
+
+  if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navLinks.forEach((link) => {
+              link.classList.toggle(
+                "active",
+                link.getAttribute("href") === "#" + entry.target.id
+              );
+            });
+          }
+        });
+      },
+      {
+        rootMargin: "-30% 0px -60% 0px"
+      }
+    );
+
+    sections.forEach((section) => {
+      sectionObserver.observe(section);
+    });
+  }
+
+  // --------------------------------
+  // FERMETURE DU MENU AU CLIC EXTERIEUR
+  // --------------------------------
+
+  document.addEventListener("click", (event) => {
+    if (
+      navigation &&
+      menuButton &&
+      !navigation.contains(event.target) &&
+      !menuButton.contains(event.target)
+    ) {
+      navigation.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Ouvrir le menu");
     }
 
-    const searchValue = searchInput.value
-      .trim()
-      .toLocaleLowerCase("fr");
+    dropdownButtons.forEach((button) => {
+      const group = button.closest(".nav-group");
 
-    const categoryValue = categorySelect.value;
-
-    let visibleCount = 0;
-
-    newsCards.forEach((card) => {
-
-      const cardText = card.textContent.toLocaleLowerCase("fr");
-      const cardCategory = card.dataset.category || "";
-
-      const matchesSearch = cardText.includes(searchValue);
-
-      const matchesCategory =
-        categoryValue === "all" ||
-        categoryValue === cardCategory;
-
-      const isVisible = matchesSearch && matchesCategory;
-
-      card.hidden = !isVisible;
-
-      if (isVisible) {
-        visibleCount++;
+      if (!group.contains(event.target)) {
+        group.classList.remove("dropdown-open");
+        button.setAttribute("aria-expanded", "false");
       }
     });
+  });
 
-    if (noNewsMessage) {
-      noNewsMessage.hidden = visibleCount !== 0;
+  // --------------------------------
+  // NAVIGATION AU CLAVIER
+  // --------------------------------
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      navigation?.classList.remove("open");
+      menuButton?.setAttribute("aria-expanded", "false");
+
+      dropdownButtons.forEach((button) => {
+        button.closest(".nav-group").classList.remove("dropdown-open");
+        button.setAttribute("aria-expanded", "false");
+      });
     }
-  }
-
-  if (searchInput) {
-    searchInput.addEventListener("input", filterNews);
-  }
-
-  if (categorySelect) {
-    categorySelect.addEventListener("change", filterNews);
-  }
-
-
-  /* ======================================
-     LIENS EXTERNES : OUVERTURE SÉCURISÉE
-  ====================================== */
-
-  document.querySelectorAll('a[target="_blank"]').forEach((link) => {
-    link.setAttribute("rel", "noopener noreferrer");
   });
 
 });
