@@ -1,3 +1,4 @@
+
 const menuToggle = document.getElementById("menuToggle");
 const navigation = document.getElementById("navigation");
 
@@ -38,4 +39,4 @@ document.querySelectorAll(
 ).forEach(element => {
   element.classList.add("reveal");
   observer.observe(element);
-});voici les codes
+});
