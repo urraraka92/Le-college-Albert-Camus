@@ -38,4 +38,4 @@ document.querySelectorAll(
 ).forEach(element => {
   element.classList.add("reveal");
   observer.observe(element);
-});
+});voici les codes
