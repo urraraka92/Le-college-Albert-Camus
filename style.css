@@ -1,540 +1,571 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
-
-/* ==============================
-   VARIABLES ET BASE
-============================== */
-
-:root {
-    --navy: #172d48;
-    --blue: #244e70;
-    --gold: #c9a66b;
-    --cream: #f7f5f0;
-    --white: #ffffff;
-    --text: #303b48;
-    --muted: #74808b;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 85px;
-}
-
-body {
-    font-family: "DM Sans", sans-serif;
-    color: var(--text);
-    background: white;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-/* ==============================
-   HEADER
-============================== */
-
-.header {
-    min-height: 82px;
-    padding: 0 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: white;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 15px #172d4810;
-}
-
-.logo {
-    color: var(--navy);
-    font-family: "Playfair Display", serif;
-    font-size: 30px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.logo span {
-    color: var(--gold);
-}
-
-.header nav {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-}
-
-.header nav a {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--navy);
-    transition: .2s;
-}
-
-.header nav a:hover {
-    color: var(--gold);
-}
-
-/* ==============================
-   HERO
-============================== */
-
-.hero {
-    min-height: 690px;
-    position: relative;
-    overflow: hidden;
-
-    background:
-        linear-gradient(
-            90deg,
-            #10243bf0,
-            #10243b88
-        ),
-        url("https://bois-colombes.fr/wp-content/uploads/2026/04/2026_04_05_Camus_17_avril_01.jpg")
-        center/cover;
-
-    display: flex;
-    align-items: center;
-    color: white;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-    padding: 100px 9%;
-    max-width: 850px;
-}
-
-.surtitle {
-    color: var(--gold);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 2.5px;
-}
-
-.hero h1 {
-    font-family: "Playfair Display", serif;
-    font-size: clamp(44px, 7vw, 76px);
-    font-weight: 600;
-    line-height: 1.13;
-    margin: 25px 0;
-}
-
-.hero-description {
-    max-width: 550px;
-    line-height: 1.9;
-    color: #e3eaf0;
-    font-size: 16px;
-}
-
-.hero .btn {
-    display: inline-block;
-    margin-top: 32px;
-    padding: 15px 23px;
-    background: var(--gold);
-    color: var(--navy);
-    font-size: 12px;
-    font-weight: 700;
-    border-radius: 3px;
-    transition: .25s;
-}
-
-.hero .btn:hover {
-    background: white;
-    transform: translateY(-3px);
-}
-
-.hero-decoration {
-    position: absolute;
-    right: 8%;
-    bottom: 5%;
-    font-family: "Playfair Display", serif;
-    font-size: clamp(130px, 25vw, 330px);
-    font-weight: 700;
-    color: #ffffff0b;
-    line-height: 1;
-    pointer-events: none;
-}
-
-/* ==============================
-   INTRODUCTION
-============================== */
-
-.intro {
-    padding: 100px 9%;
-    text-align: center;
-    max-width: 1100px;
-    margin: auto;
-}
-
-.intro .surtitle {
-    color: #a17e47;
-}
-
-.intro h2 {
-    color: var(--navy);
-    font-family: "Playfair Display", serif;
-    font-size: clamp(32px, 5vw, 47px);
-    font-weight: 600;
-    margin: 20px 0;
-}
-
-.intro > p:last-child {
-    max-width: 750px;
-    margin: auto;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 2;
-}
-
-/* ==============================
-   SECTION DES CLUBS
-============================== */
-
-.clubs-section {
-    padding: 100px 9%;
-    background: var(--cream);
-}
-
-.clubs-section > .surtitle {
-    color: #a17e47;
-}
-
-.clubs-section > h2 {
-    color: var(--navy);
-    font-family: "Playfair Display", serif;
-    font-size: clamp(35px, 5vw, 49px);
-    margin: 15px 0;
-}
-
-.section-description {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.8;
-    margin-bottom: 45px;
-}
-
-/* ==============================
-   GRILLE DES CLUBS
-============================== */
-
-.club-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-}
-
-.club-card {
-    position: relative;
-    min-height: 310px;
-    padding: 35px;
-    background: white;
-    border-radius: 4px;
-    border-bottom: 3px solid var(--gold);
-    box-shadow: 0 7px 25px #172d480b;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    transition: transform .3s, box-shadow .3s;
-    overflow: hidden;
-}
-
-.club-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 15px 35px #172d4818;
-}
-
-/* Icônes */
-
-.club-icon {
-    width: 52px;
-    height: 52px;
-    display: grid;
-    place-items: center;
-    background: var(--cream);
-    border-radius: 3px;
-    font-size: 25px;
-    margin-bottom: 25px;
-}
-
-/* Numéros et catégories */
-
-.club-number {
-    color: #a17e47;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.8px;
-    margin-bottom: 13px;
-}
-
-/* Titres */
-
-.club-card h3 {
-    color: var(--navy);
-    font-family: "Playfair Display", serif;
-    font-size: 27px;
-    font-weight: 600;
-    margin-bottom: 12px;
-}
-
-/* Descriptions */
-
-.club-card > p:not(.club-number) {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.9;
-    max-width: 430px;
-    margin-bottom: 25px;
-}
-
-/* Liens */
-
-.club-link {
-    display: inline-block;
-    margin-top: auto;
-    color: var(--navy);
-    border-bottom: 1px solid var(--gold);
-    padding-bottom: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    transition: .2s;
-}
-
-.club-link:hover {
-    color: #a17e47;
-    padding-left: 5px;
-}
-
-/* ==============================
-   CITATION
-============================== */
-
-.quote {
-    padding: 90px 9%;
-    background: var(--navy);
-    color: white;
-    text-align: center;
-}
-
-.quote p {
-    font-family: "Playfair Display", serif;
-    font-size: clamp(25px, 4vw, 39px);
-    line-height: 1.5;
-    margin-bottom: 22px;
-}
-
-.quote span {
-    color: var(--gold);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 2.5px;
-}
-
-/* ==============================
-   FOOTER
-============================== */
-
-footer {
-    background: #10243b;
-    color: white;
-    padding: 45px 9%;
-    text-align: center;
-}
-
-.footer-logo {
-    font-family: "Playfair Display", serif;
-    font-size: 35px;
-    font-weight: 700;
-    color: var(--gold);
-    margin-bottom: 15px;
-}
-
-footer > p {
-    color: #c1ccd7;
-    font-size: 12px;
-    margin-bottom: 14px;
-}
-
-footer > a {
-    display: inline-block;
-    color: var(--gold);
-    font-size: 12px;
-    font-weight: 700;
-    margin: 10px 0 25px;
-    transition: .2s;
-}
-
-footer > a:hover {
-    color: white;
-}
-
-footer .copyright {
-    border-top: 1px solid #ffffff25;
-    padding-top: 22px;
-    margin-top: 10px;
-    color: #8e9dad;
-    font-size: 10px;
-}
-
-/* ==============================
-   ANIMATIONS
-============================== */
-
-.club-card,
-.btn,
-.club-link {
-    transition: all .3s ease;
-}
-
-/* ==============================
-   TABLETTES
-============================== */
-
-@media (max-width: 950px) {
-
-    .header {
-        padding: 0 5%;
-    }
-
-    .header nav {
-        gap: 18px;
-    }
-
-    .hero-content {
-        padding: 90px 7%;
-    }
-
-    .clubs-section {
-        padding: 80px 7%;
-    }
-
-    .club-card {
-        padding: 28px;
-    }
-}
-
-/* ==============================
-   MOBILES
-============================== */
-
-@media (max-width: 650px) {
-
-    .header {
-        min-height: 72px;
-        padding: 0 6%;
-    }
-
-    .logo {
-        font-size: 26px;
-    }
-
-    .header nav {
-        gap: 13px;
-    }
-
-    .header nav a {
-        font-size: 10px;
-    }
-
-    .hero {
-        min-height: 590px;
-        background-position: 58% center;
-    }
-
-    .hero-content {
-        padding: 75px 7%;
-    }
-
-    .hero h1 {
-        font-size: clamp(42px, 11vw, 60px);
-    }
-
-    .hero-description {
-        font-size: 14px;
-    }
-
-    .hero-decoration {
-        right: 5%;
-        bottom: 3%;
-        font-size: 150px;
-    }
-
-    .intro {
-        padding: 75px 7%;
-    }
-
-    .clubs-section {
-        padding: 75px 6%;
-    }
-
-    .club-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .club-card {
-        min-height: 285px;
-        padding: 28px;
-    }
-
-    .club-card h3 {
-        font-size: 25px;
-    }
-
-    .quote {
-        padding: 70px 7%;
-    }
-
-    footer {
-        padding: 40px 7%;
-    }
-}
-
-/* ==============================
-   PETITS ÉCRANS
-============================== */
-
-@media (max-width: 380px) {
-
-    .header nav {
-        gap: 9px;
-    }
-
-    .header nav a {
-        font-size: 9px;
-    }
-
-    .hero h1 {
-        font-size: 39px;
-    }
-
-    .club-card {
-        padding: 23px;
-    }
-}
-
-/* ==============================
-   ACCESSIBILITÉ
-============================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-    }
-}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvre le collège Albert Camus de Bois-Colombes : enseignements, clubs, projets, vie scolaire et activités.">
+    <title>Collège Albert Camus - Bois-Colombes</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">AC<span>.</span></a>
+    <nav>
+        <a href="index.html">Accueil</a>
+        <a href="#college">Le collège</a>
+        <a href="#enseignements">Enseignements</a>
+        <a href="#clubs">Nos clubs</a>
+        <a href="#projets">Projets</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- ACCUEIL -->
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="surtitle">COLLÈGE ALBERT CAMUS · BOIS-COLOMBES</p>
+
+        <h1>Un collège,<br>des projets,<br>des passions.</h1>
+
+        <p class="hero-description">
+            Bienvenue au collège Albert Camus !
+            Découvre notre établissement, les enseignements,
+            les activités, les clubs et tous les projets
+            qui font vivre notre collège.
+        </p>
+
+        <a href="#college" class="btn">Découvrir le collège ↓</a>
+    </div>
+
+    <div class="hero-decoration">AC</div>
+</section>
+
+<!-- PRESENTATION -->
+
+<section class="intro" id="college">
+
+    <p class="surtitle">BIENVENUE CHEZ NOUS</p>
+
+    <h2>Le collège Albert Camus</h2>
+
+    <p>
+        Situé au 27 rue Pasteur à Bois-Colombes, le collège
+        Albert Camus accueille des élèves de la 6e à la 3e.
+
+        L'établissement propose un enseignement général,
+        des activités sportives, des projets artistiques,
+        des sorties culturelles et différents dispositifs
+        d'accompagnement.
+
+        Son objectif est de permettre à chaque élève
+        d'apprendre, de progresser, de développer ses talents
+        et de préparer son avenir.
+    </p>
+
+    <div class="stats-grid">
+        <div class="stat">
+            <strong>6e</strong>
+            <span>Entrée au collège</span>
+        </div>
+
+        <div class="stat">
+            <strong>5e</strong>
+            <span>Deuxième année</span>
+        </div>
+
+        <div class="stat">
+            <strong>4e</strong>
+            <span>Découverte et projets</span>
+        </div>
+
+        <div class="stat">
+            <strong>3e</strong>
+            <span>Préparation au brevet</span>
+        </div>
+    </div>
+
+</section>
+
+<!-- ETABLISSEMENT -->
+
+<section class="content-section" id="locaux">
+
+    <p class="surtitle">DÉCOUVRIR LES LIEUX</p>
+    <h2>Un établissement pour apprendre</h2>
+
+    <p class="section-description">
+        Le collège dispose de différents espaces
+        adaptés aux apprentissages et aux activités.
+    </p>
+
+    <div class="info-grid">
+
+        <article class="info-card">
+            <div class="club-icon">📚</div>
+            <h3>Le CDI</h3>
+            <p>
+                Le Centre de Documentation et d'Information
+                accueille les élèves pour lire, faire des recherches,
+                travailler et découvrir des expositions.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">🔬</div>
+            <h3>Les salles de sciences</h3>
+            <p>
+                Des salles spécialisées permettent de travailler
+                les sciences de la vie et de la Terre,
+                la physique-chimie et les expériences.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">💻</div>
+            <h3>Les salles informatiques</h3>
+            <p>
+                Les équipements numériques permettent
+                de réaliser des recherches, des travaux
+                et des activités liées à la technologie.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">🎨</div>
+            <h3>Les salles artistiques</h3>
+            <p>
+                Des espaces sont consacrés aux arts plastiques
+                et à l'éducation musicale.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">🍽️</div>
+            <h3>La restauration</h3>
+            <p>
+                La cantine accueille les élèves demi-pensionnaires
+                pendant la pause du déjeuner.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">🏀</div>
+            <h3>Les équipements sportifs</h3>
+            <p>
+                Les élèves pratiquent l'EPS et certaines
+                activités sportives dans des équipements
+                adaptés, notamment au gymnase.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<!-- ENSEIGNEMENTS -->
+
+<section class="clubs-section" id="enseignements">
+
+    <p class="surtitle">APPRENDRE ET PROGRESSER</p>
+    <h2>Les enseignements</h2>
+
+    <p class="section-description">
+        De nombreuses matières permettent aux élèves
+        de développer leurs connaissances et leurs compétences.
+    </p>
+
+    <div class="subject-grid">
+
+        <div class="subject">📖 Français</div>
+        <div class="subject">➗ Mathématiques</div>
+        <div class="subject">🌍 Histoire-Géographie</div>
+        <div class="subject">🇬🇧 Anglais</div>
+        <div class="subject">🇪🇸 Espagnol</div>
+        <div class="subject">🇩🇪 Allemand</div>
+        <div class="subject">🇮🇹 Italien</div>
+        <div class="subject">🧬 SVT</div>
+        <div class="subject">⚗️ Physique-Chimie</div>
+        <div class="subject">💻 Technologie</div>
+        <div class="subject">🏃 EPS</div>
+        <div class="subject">🎨 Arts plastiques</div>
+        <div class="subject">🎵 Éducation musicale</div>
+        <div class="subject">🏛️ Latin</div>
+        <div class="subject">⚖️ Enseignement moral et civique</div>
+
+    </div>
+
+    <div class="info-box">
+        <h3>Les langues et les options</h3>
+
+        <p>
+            La présentation officielle du collège mentionne
+            une classe bilangue anglais-allemand en 6e.
+            L'espagnol ou l'italien peuvent être proposés
+            en deuxième langue vivante à partir de la 5e,
+            selon le parcours de l'élève.
+        </p>
+
+        <p>
+            Le latin est également présenté parmi les options.
+            Les choix et les modalités d'inscription sont
+            à vérifier auprès de l'établissement pour l'année
+            scolaire en cours.
+        </p>
+    </div>
+</section>
+
+<!-- ACCOMPAGNEMENT -->
+
+<section class="content-section">
+
+    <p class="surtitle">LA RÉUSSITE DE CHACUN</p>
+    <h2>Un collège qui accompagne les élèves</h2>
+
+    <div class="info-grid">
+
+        <article class="info-card">
+            <div class="club-icon">🤝</div>
+            <h3>Coup de Pouce</h3>
+            <p>
+                Un dispositif d'aide encadré par des enseignants
+                et des assistants pédagogiques pour accompagner
+                les élèves dans leur travail scolaire.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">📘</div>
+            <h3>Devoirs et méthodologie</h3>
+            <p>
+                Des actions d'accompagnement aident les élèves
+                à organiser leur travail, comprendre les consignes
+                et progresser dans les différentes matières.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">♿</div>
+            <h3>ULIS et inclusion</h3>
+            <p>
+                Le collège prévoit des actions pour favoriser
+                l'inclusion des élèves à besoins particuliers
+                et leur participation à la vie de l'établissement.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">🎓</div>
+            <h3>Préparation aux examens</h3>
+            <p>
+                Des révisions, des entraînements à l'oral
+                et des actions de préparation au brevet
+                sont mentionnés dans les bilans pédagogiques.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<!-- CLUBS -->
+
+<section class="clubs-section" id="clubs">
+
+    <p class="surtitle">À TOI DE CHOISIR</p>
+    <h2>Découvre nos clubs</h2>
+
+    <p class="section-description">
+        Clique sur un club pour découvrir ses activités !
+    </p>
+
+    <div class="club-grid">
+
+        <article class="club-card">
+            <div class="club-icon">🏆</div>
+            <p class="club-number">01 / SPORT</p>
+            <h3>Association Sportive</h3>
+            <p>
+                Pratiquer une activité sportive,
+                progresser et participer à des rencontres.
+            </p>
+            <a href="as.html" class="club-link">Découvrir le club →</a>
+        </article>
+
+        <article class="club-card">
+            <div class="club-icon">📰</div>
+            <p class="club-number">02 / MÉDIAS</p>
+            <h3>Club Journal</h3>
+            <p>
+                Rédiger des articles, partager les actualités
+                et découvrir le journal du collège.
+            </p>
+            <a href="journal.html" class="club-link">Découvrir le club →</a>
+        </article>
+
+        <article class="club-card">
+            <div class="club-icon">🎵</div>
+            <p class="club-number">03 / MUSIQUE</p>
+            <h3>Musique et chant</h3>
+            <p>
+                Découvrir les projets musicaux et
+                les activités artistiques.
+            </p>
+            <a href="musique.html" class="club-link">Découvrir le club →</a>
+        </article>
+
+        <article class="club-card">
+            <div class="club-icon">🎨</div>
+            <p class="club-number">04 / CULTURE</p>
+            <h3>Clubs du midi</h3>
+            <p>
+                Découvrir des activités culturelles,
+                artistiques et créatives.
+            </p>
+            <a href="midi.html" class="club-link">Découvrir le club →</a>
+        </article>
+
+        <article class="club-card">
+            <div class="club-icon">🤸</div>
+            <p class="club-number">05 / SPORT</p>
+            <h3>Parkour et Trampoline</h3>
+            <p>
+                Découvrir la section sportive consacrée
+                au parkour et au trampoline.
+            </p>
+            <a href="parkour.html" class="club-link">Découvrir le club →</a>
+        </article>
+
+    </div>
+</section>
+
+<!-- PROJETS -->
+
+<section class="content-section" id="projets">
+
+    <p class="surtitle">LA VIE DU COLLÈGE</p>
+    <h2>Les projets et événements</h2>
+
+    <div class="info-grid">
+
+        <article class="info-card">
+            <div class="club-icon">📖</div>
+            <h3>Le Quart d'Heure Lecture</h3>
+            <p>
+                Un temps consacré à la lecture pour développer
+                le plaisir de lire et enrichir son vocabulaire.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">🎬</div>
+            <h3>Collège au cinéma</h3>
+            <p>
+                Un dispositif permettant de découvrir
+                des films et de développer sa culture cinématographique.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">🎭</div>
+            <h3>Théâtre et danse</h3>
+            <p>
+                Le projet d'établissement prévoit des projets
+                artistiques, notamment des classes à projets
+                autour des arts et de la danse.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">🧪</div>
+            <h3>Concours et sciences</h3>
+            <p>
+                Des concours de mathématiques, de français
+                et des activités scientifiques sont mentionnés
+                dans les documents de présentation.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">🏛️</div>
+            <h3>Sorties culturelles</h3>
+            <p>
+                Visites de musées, sorties au théâtre,
+                découvertes d'entreprises et lieux culturels.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">🩺</div>
+            <h3>Secourisme</h3>
+            <p>
+                Le secourisme fait partie des projets
+                pédagogiques présentés pour les élèves de 4e.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<!-- CITOYENNETE -->
+
+<section class="quote">
+
+    <p>Apprendre, respecter, s'entraider et réussir ensemble.</p>
+
+    <span>LES VALEURS DU COLLÈGE ALBERT CAMUS</span>
+
+</section>
+
+<section class="content-section">
+
+    <p class="surtitle">BIEN VIVRE ENSEMBLE</p>
+    <h2>Citoyenneté et respect</h2>
+
+    <p>
+        Le projet d'établissement 2023-2027 met l'accent
+        sur le respect de soi et des autres, l'égalité
+        des chances et la lutte contre le harcèlement.
+    </p>
+
+    <div class="info-grid">
+
+        <article class="info-card">
+            <div class="club-icon">🛡️</div>
+            <h3>Programme Phare</h3>
+            <p>
+                Le collège est engagé dans la démarche Phare
+                de prévention et de lutte contre le harcèlement.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">🗣️</div>
+            <h3>Les délégués</h3>
+            <p>
+                Les élèves élus représentent leurs camarades
+                et participent à la vie de leur classe.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">🌱</div>
+            <h3>Éco-délégués</h3>
+            <p>
+                Les élèves peuvent participer à des actions
+                en faveur de l'environnement et du développement durable.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">🤝</div>
+            <h3>Conseil de la vie collégienne</h3>
+            <p>
+                Le CVC permet aux élèves de proposer des idées
+                et de participer à des projets pour améliorer
+                la vie au collège.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<!-- ORIENTATION -->
+
+<section class="clubs-section">
+
+    <p class="surtitle">PRÉPARER SON AVENIR</p>
+    <h2>L'orientation</h2>
+
+    <p>
+        Tout au long du collège, les élèves construisent
+        progressivement leur projet d'orientation.
+    </p>
+
+    <div class="info-grid">
+
+        <article class="info-card">
+            <div class="club-icon">🧭</div>
+            <h3>Découvrir les métiers</h3>
+            <p>
+                Le projet d'établissement prévoit des forums
+                des métiers, des rencontres avec des professionnels
+                et des anciens élèves.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">🏫</div>
+            <h3>Découvrir les lycées</h3>
+            <p>
+                Les élèves sont accompagnés dans la découverte
+                des différentes formations après la 3e.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">📝</div>
+            <h3>Le stage de 3e</h3>
+            <p>
+                Le stage permet de découvrir le monde professionnel
+                et de préparer un rapport ainsi qu'une présentation orale.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="club-icon">🎓</div>
+            <h3>Le brevet</h3>
+            <p>
+                La 3e permet de préparer le diplôme national
+                du brevet avec des entraînements et des révisions.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-section" id="contact">
+
+    <p class="surtitle">NOUS CONTACTER</p>
+
+    <h2>Collège Albert Camus</h2>
+
+    <div class="contact-card">
+
+        <p><strong>Adresse :</strong> 27 rue Pasteur, 92270 Bois-Colombes</p>
+
+        <p><strong>Téléphone :</strong> 01 55 66 90 70</p>
+
+        <p><strong>Email :</strong> ce.0921779J@ac-versailles.fr</p>
+
+        <a href="https://clg-camus-bois-colombes.ac-versailles.fr/"
+           target="_blank" rel="noopener" class="btn">
+            Visiter le site officiel ↗
+        </a>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <div class="footer-logo">AC.</div>
+
+    <p>Collège Albert Camus · Bois-Colombes</p>
+
+    <a href="https://clg-camus-bois-colombes.ac-versailles.fr/"
+       target="_blank" rel="noopener">
+       Site officiel du collège ↗
+    </a>
+
+    <p class="copyright">
+        Site de présentation du collège · Projet scolaire
+    </p>
+
+</footer>
+
+</body>
+</html>
