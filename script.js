@@ -1,42 +1,57 @@
 
-const menuToggle = document.getElementById("menuToggle");
-const navigation = document.getElementById("navigation");
+// Animation d'apparition des cartes et des sections
 
-// Ouverture et fermeture du menu mobile
-menuToggle.addEventListener("click", () => {
-  navigation.classList.toggle("open");
+document.addEventListener("DOMContentLoaded", () => {
 
-  const isOpen = navigation.classList.contains("open");
-  menuToggle.textContent = isOpen ? "✕" : "☰";
-  menuToggle.setAttribute("aria-expanded", isOpen);
-});
+    const elements = document.querySelectorAll(
+        ".club-card, .activity, .info-box, .intro"
+    );
 
-// Fermer le menu après un clic sur une rubrique
-document.querySelectorAll("#navigation a").forEach(link => {
-  link.addEventListener("click", () => {
-    navigation.classList.remove("open");
-    menuToggle.textContent = "☰";
-    menuToggle.setAttribute("aria-expanded", "false");
-  });
-});
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
 
-// Année automatique dans le pied de page
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+    elements.forEach(element => {
+        element.classList.add("reveal");
+        observer.observe(element);
+    });
 
-// Animation d'apparition des sections
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
+    // Animation du menu lors du défilement
 
-document.querySelectorAll(
-  ".project-card, .life-card, .news-card, .value-grid article"
-).forEach(element => {
-  element.classList.add("reveal");
-  observer.observe(element);
+    const header = document.querySelector(".header");
+
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+            header.classList.add("scrolled");
+        } else {
+            header.classList.remove("scrolled");
+        }
+    });
+
+    // Navigation fluide vers les sections
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener("click", event => {
+            const target = document.querySelector(
+                link.getAttribute("href")
+            );
+
+            if (target) {
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+        });
+    });
+
 });
