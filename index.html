@@ -4,11 +4,10 @@
 <head>
 <meta charset="utf-8">
 <title>Collège Albert Camus – Bois-Colombes</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <header>
   <div class="wrap">
     <a class="logo" href="#accueil">Collège <span>Albert Camus</span></a>
@@ -23,207 +22,234 @@
       </ul>
     </nav>
     <div class="tools">
-      <button id="theme">◐</button>
-      <button id="burger">☰</button>
+      <button id="theme" aria-label="Changer de thème">◐</button>
+      <button id="burger" aria-label="Menu">☰</button>
     </div>
   </div>
 </header>
 
 <main>
+  <div class="hero" id="accueil">
+    <div class="wrap">
 
-<!-- ACCUEIL -->
-<div class="hero" id="accueil">
-  <div class="wrap">
+      <!-- Grande photo d'accueil -->
+      <a href="https://bois-colombes.fr/wp-content/uploads/2026/04/2026_04_05_Camus_17_avril_01.jpg"
+         target="_blank" rel="noopener"
+         aria-label="Ouvrir l’image d’accueil en grand">
+        <img
+          src="https://bois-colombes.fr/wp-content/uploads/2026/04/2026_04_05_Camus_17_avril_01.jpg"
+          alt="Image du collège Albert Camus"
+          style="
+            display:block;
+            width:100vw;
+            max-width:100vw;
+            height:min(65vh, 620px);
+            min-height:320px;
+            object-fit:cover;
+            object-position:center;
+            margin:0 0 28px calc(50% - 50vw);
+            border-radius:0;
+          ">
+      </a>
 
-    <!-- IMAGE AJOUTÉE AU DÉBUT DE L'ACCUEIL -->
-    <a href="https://bois-colombes.fr/wp-content/uploads/2026/04/2026_04_05_Camus_17_avril_01.jpg" target="_blank" rel="noopener">
-      <img
-        src="https://bois-colombes.fr/wp-content/uploads/2026/04/2026_04_05_Camus_17_avril_01.jpg"
-        alt="Image du collège Albert Camus"
-        style="display:block;width:100%;max-width:900px;height:auto;margin:0 auto 24px;border-radius:12px;">
-    </a>
-
-    <span class="tag">Collège public · Bois-Colombes (92)</span>
-    <h1>Collège Albert Camus</h1>
-
-    <blockquote>
-      « En vérité, le chemin importe peu. La volonté d’arriver suffit à tout. »
-      <small>Devise du projet d’établissement 2023-2027</small>
-    </blockquote>
-
-    <a class="btn" href="#rentree">Rentrée des 6e</a>
-    <a class="btn alt" href="#contact">Nous contacter</a>
-
-  </div>
-</div>
-
-<!-- LE RESTE DU SITE -->
-<section id="college">
-  <div class="wrap fade">
-    <h2>Notre établissement</h2>
-    <p class="lead">
-      Ancienne cité scolaire, le collège a été totalement reconstruit en 2013.
-      Les locaux sont spacieux et agréables, et offrent un cadre favorable aux apprentissages.
-    </p>
-
-    <div class="grid">
-      <div class="card">
-        <div class="num" data-n="670">0</div>
-        <h3>élèves environ</h3>
-        <p>dont 12 élèves en ULIS TLA.</p>
-      </div>
-      <div class="card">
-        <div class="num">30 %</div>
-        <h3>d’Asnières-sur-Seine</h3>
-        <p>Le collège recrute principalement sur Bois-Colombes.</p>
-      </div>
-      <div class="card">
-        <div class="num">94–98 %</div>
-        <h3>de réussite au brevet</h3>
-        <p>Dont 92 % de mentions.</p>
-      </div>
-      <div class="card">
-        <div class="num">+ 80 %</div>
-        <h3>vers la 2de GT</h3>
-        <p>Orientation des élèves de 3e en seconde générale et technologique.</p>
-      </div>
+      <span class="tag">Collège public · Bois-Colombes (92)</span>
+      <h1>Collège Albert Camus</h1>
+      <blockquote>
+        « En vérité, le chemin importe peu. La volonté d’arriver suffit à tout. »
+        <small>Devise du projet d’établissement 2023-2027</small>
+      </blockquote>
+      <a class="btn" href="#rentree">Rentrée des 6e</a>
+      <a class="btn alt" href="#contact">Nous contacter</a>
     </div>
   </div>
-</section>
 
-<section id="projet">
-  <div class="wrap fade">
-    <h2>Projet d’établissement 2023-2027</h2>
-    <p class="lead">
-      Adopté à l’unanimité par le conseil d’administration du 7 novembre 2023.
-      Valeurs : promouvoir les valeurs de la République, garantir la réussite de tous,
-      maintenir l’excellence, réussir l’inclusion des élèves à besoins particuliers,
-      former des citoyens éclairés, lutter contre les déterminismes et favoriser le vivre ensemble.
-    </p>
-
-    <details open>
-      <summary>Axe 1 – Viser la réussite de tous et garantir l’égalité des chances</summary>
-      <div>
-        <p><b>Prendre en compte les besoins de chacun :</b></p>
-        <ul>
-          <li>Plans d’accompagnement particuliers, inclusion des élèves ULIS, professeurs référents</li>
-          <li>Méthodologie harmonisée en 6e, accompagnement personnalisé et groupes à effectifs réduits</li>
-          <li>Transition école-collège, tutorat élèves-enseignants et élèves-élèves, dispositif Coup de Pouce</li>
-          <li>Projets d’excellence, offre riche (langues, options, projets), stages de réussite pendant les vacances</li>
-        </ul>
-        <p><b>Rénover les pratiques et l’évaluation :</b></p>
-        <ul>
-          <li>Expérimentation en sciences, évaluations formatives et par compétences, critères transparents</li>
-          <li>Bilans de mi-semestre, travail de l’oral, renforcement de la lecture et de la fluence</li>
-          <li>Ateliers de révision du brevet, projets interdisciplinaires, classes projet</li>
-          <li>Conseils de classe ouverts aux élèves, travail avec le 1er degré, formations d’équipe</li>
-        </ul>
+  <section id="college">
+    <div class="wrap fade">
+      <h2>Notre établissement</h2>
+      <p class="lead">
+        Ancienne cité scolaire, le collège a été totalement reconstruit en 2013.
+        Les locaux sont spacieux et agréables, et offrent un cadre favorable aux apprentissages.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <div class="num" data-n="670">0</div>
+          <h3>élèves environ</h3>
+          <p>dont 12 élèves en ULIS TLA.</p>
+        </div>
+        <div class="card">
+          <div class="num">30 %</div>
+          <h3>d’Asnières-sur-Seine</h3>
+          <p>Le collège recrute principalement sur Bois-Colombes.</p>
+        </div>
+        <div class="card">
+          <div class="num">94–98 %</div>
+          <h3>de réussite au brevet</h3>
+          <p>Dont 92 % de mentions.</p>
+        </div>
+        <div class="card">
+          <div class="num">+ 80 %</div>
+          <h3>vers la 2de GT</h3>
+          <p>Orientation des élèves de 3e en seconde générale et technologique.</p>
+        </div>
       </div>
-    </details>
+    </div>
+  </section>
 
-    <details>
-      <summary>Axe 2 – Le vivre ensemble, le respect de soi et des autres</summary>
-      <div>
-        <p><b>Lutter contre le harcèlement, les discriminations et les stéréotypes :</b></p>
-        <ul>
-          <li>Cellule pHARe, ambassadeurs harcèlement, cafés des parents, éducation à l’empathie avec le médiateur</li>
-          <li>Cercle de parole sur la pause méridienne, concours « Non au harcèlement », journée nationale</li>
-        </ul>
-        <p><b>Renforcer le sentiment d’appartenance :</b></p>
-        <ul>
-          <li>Cérémonie des récompenses, bal des troisièmes, journée Portes Ouvertes, tutorat entre élèves</li>
-          <li>Webradio, jardin pédagogique, travaux d’intérêt général comme alternative à la sanction</li>
-          <li>Foyer des élèves, cour « îlot vert », développement de l’association sportive</li>
-        </ul>
+  <section id="projet">
+    <div class="wrap fade">
+      <h2>Projet d’établissement 2023-2027</h2>
+      <p class="lead">
+        Valeurs : promouvoir les valeurs de la République, garantir la réussite de tous,
+        maintenir l’excellence, réussir l’inclusion des élèves à besoins particuliers,
+        former des citoyens éclairés et favoriser le vivre ensemble.
+      </p>
+      <details open>
+        <summary>Axe 1 – Viser la réussite de tous et garantir l’égalité des chances</summary>
+        <div>
+          <p><b>Prendre en compte les besoins de chacun :</b></p>
+          <ul>
+            <li>Plans d’accompagnement particuliers et inclusion des élèves ULIS.</li>
+            <li>Méthodologie harmonisée en 6e et accompagnement personnalisé.</li>
+            <li>Transition école-collège et tutorat entre élèves.</li>
+          </ul>
+          <p><b>Rénover les pratiques et l’évaluation :</b></p>
+          <ul>
+            <li>Évaluations formatives et par compétences.</li>
+            <li>Travail de l’oral et renforcement de la lecture.</li>
+            <li>Ateliers de révision du brevet et projets interdisciplinaires.</li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>Axe 2 – Le vivre ensemble, le respect de soi et des autres</summary>
+        <div>
+          <ul>
+            <li>Cellule pHARe et ambassadeurs harcèlement.</li>
+            <li>Cafés des parents et éducation à l’empathie.</li>
+            <li>Webradio, jardin pédagogique et foyer des élèves.</li>
+            <li>Médiation entre élèves et accompagnement personnalisé.</li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>Axe 3 – S’ouvrir au monde, trouver sa place dans la société</summary>
+        <div>
+          <ul>
+            <li>Pass Culture, Collège au Cinéma et sorties culturelles.</li>
+            <li>Forum des métiers et accompagnement à l’orientation.</li>
+            <li>Conseil de la Vie Collégienne et éco-délégués.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="vie">
+    <div class="wrap fade">
+      <h2>Vie scolaire</h2>
+      <p class="lead">Les actions et temps forts de la vie au collège.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Prévention du harcèlement</h3>
+          <p>Programme pHARe : cellule dédiée, ambassadeurs et semaine de mobilisation.</p>
+        </div>
+        <div class="card">
+          <h3>Médiateur éducatif</h3>
+          <p>Intervient sur la gestion des conflits et l’empathie.</p>
+        </div>
+        <div class="card">
+          <h3>Clubs du midi</h3>
+          <p>Dont le Club de Musique du collège.</p>
+        </div>
+        <div class="card">
+          <h3>Association sportive</h3>
+          <p>Entraînements, matchs et rencontres pour les volontaires.</p>
+        </div>
+        <div class="card">
+          <h3>CDI</h3>
+          <p>Lecture, travail et recherche documentaire.</p>
+        </div>
+        <div class="card">
+          <h3>Pronote</h3>
+          <p>Cahier de texte, notes, assiduité et suivi de la scolarité.</p>
+        </div>
       </div>
-    </details>
+    </div>
+  </section>
 
-    <details>
-      <summary>Axe 3 – S’ouvrir au monde, trouver sa place dans la société</summary>
-      <div>
-        <p><b>Donner accès à la culture à tous :</b></p>
-        <ul>
-          <li>Pass Culture, Collège au Cinéma, Quart d’Heure Lecture, semaines thématiques</li>
-          <li>Sorties pour toutes les classes, classes à projet, EPI, clubs culturels</li>
-          <li>Concours : Plumier d’or, éloquence, la Grande Librairie ; troupe de théâtre</li>
-        </ul>
-        <p><b>Construire son parcours d’orientation :</b></p>
-        <ul>
-          <li>Forum des métiers, référent Parcours avenir, atelier Orientation, mini-stages</li>
-          <li>Rencontres avec des professionnels et d’anciens élèves</li>
-        </ul>
+  <section id="regles">
+    <div class="wrap fade">
+      <h2>Règlement intérieur</h2>
+      <p class="lead">Résumé des points essentiels du règlement intérieur.</p>
+      <details>
+        <summary>Scolarité et absences</summary>
+        <div>
+          <ul>
+            <li>Tous les cours sont obligatoires.</li>
+            <li>Les absences doivent être signalées et justifiées.</li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>Entrées, retards et sorties</summary>
+        <div>
+          <ul>
+            <li>Entrée par le portail du 27 rue Pasteur.</li>
+            <li>Carte de collégien obligatoire.</li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>Téléphones, tenue et sécurité</summary>
+        <div>
+          <ul>
+            <li>Téléphones et montres connectées interdits.</li>
+            <li>Tenue décente et adaptée.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="rentree">
+    <div class="wrap fade">
+      <h2>Rentrée des 6e</h2>
+      <p class="lead">
+        Déroulé de la rentrée 2025, d’après le courrier adressé aux familles.
+        Les dates et horaires de l’année en cours sont à confirmer auprès du collège.
+      </p>
+      <div class="tl">
+        <p><b>8 h 45</b> – ouverture des grilles.</p>
+        <p><b>9 h</b> – accueil par l’équipe de direction.</p>
+        <p><b>9 h 30 – 12 h</b> – prise en charge par le professeur principal.</p>
+        <p><b>13 h 30 – 15 h</b> – suite de l’accueil.</p>
       </div>
-    </details>
-  </div>
-</section>
-
-<section id="vie">
-  <div class="wrap fade">
-    <h2>Vie scolaire</h2>
-    <p class="lead">Les actions et temps forts de la vie au collège.</p>
-    <div class="grid">
-      <div class="card"><h3>Prévention du harcèlement</h3><p>Programme pHARe : cellule dédiée, ambassadeurs et semaine de mobilisation.</p></div>
-      <div class="card"><h3>Médiateur éducatif</h3><p>Intervient sur la gestion des conflits et l’empathie.</p></div>
-      <div class="card"><h3>Clubs du midi</h3><p>Dont le Club de Musique du collège.</p></div>
-      <div class="card"><h3>Événements</h3><p>Camus Show, Camus en fête, journées à thème et forum des métiers.</p></div>
-      <div class="card"><h3>Association sportive</h3><p>Affiliée à l’UNSS : entraînements, matchs et rencontres.</p></div>
-      <div class="card"><h3>CDI</h3><p>Lecture, travail et recherche documentaire.</p></div>
-      <div class="card"><h3>Pronote</h3><p>Cahier de texte, notes, assiduité et suivi de la scolarité.</p></div>
-      <div class="card"><h3>Demi-pension</h3><p>Inscription pour l’année auprès du Conseil Départemental.</p></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="regles">
-  <div class="wrap fade">
-    <h2>Règlement intérieur</h2>
-    <p class="lead">Mis à jour par le conseil d’administration du 30 juin 2025.</p>
-    <details><summary>Scolarité et absences</summary><div><p>Tous les cours sont obligatoires. Les absences doivent être justifiées.</p></div></details>
-    <details><summary>Entrées, retards et sorties</summary><div><p>Entrée par le portail du 27 rue Pasteur, carte de collégien obligatoire.</p></div></details>
-    <details><summary>Téléphones, tenue et sécurité</summary><div><p>Téléphones et montres connectées interdits.</p></div></details>
-    <details><summary>EPS</summary><div><p>Chaussures de sport et tenue adaptée obligatoires.</p></div></details>
-    <details><summary>Punitions et sanctions</summary><div><p>Les punitions et sanctions suivent le règlement intérieur.</p></div></details>
-  </div>
-</section>
-
-<section id="rentree">
-  <div class="wrap fade">
-    <h2>Rentrée des 6e</h2>
-    <p class="lead">
-      Déroulé de la rentrée 2025, d’après le courrier adressé aux familles.
-      Les dates et horaires de l’année en cours sont à confirmer auprès du collège.
-    </p>
-    <div class="tl">
-      <p><b>Lundi 1er septembre · 8 h 45</b> – ouverture des grilles.</p>
-      <p><b>9 h</b> – accueil par l’équipe de direction.</p>
-      <p><b>9 h 30 – 12 h</b> – prise en charge par le professeur principal.</p>
-      <p><b>12 h – 13 h 30</b> – pause repas.</p>
-      <p><b>13 h 30 – 15 h</b> – suite de l’accueil.</p>
-      <p><b>Mardi 2 septembre</b> – début des cours.</p>
+  <section id="contact">
+    <div class="wrap fade">
+      <h2>Contact</h2>
+      <div class="two">
+        <dl>
+          <dt>Adresse</dt>
+          <dd>Collège Albert Camus<br>27 rue Pasteur<br>92270 Bois-Colombes</dd>
+          <dt>Téléphone</dt>
+          <dd><a href="tel:+33155669070">01 55 66 90 70</a></dd>
+          <dt>Courriel</dt>
+          <dd><a href="mailto:ce.0921779J@ac-versailles.fr">ce.0921779J@ac-versailles.fr</a></dd>
+        </dl>
+        <dl>
+          <dt>Site officiel</dt>
+          <dd>
+            <a href="https://clg-camus-bois-colombes.ac-versailles.fr/">
+              Site officiel du collège
+            </a>
+          </dd>
+        </dl>
+      </div>
     </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap fade">
-    <h2>Contact</h2>
-    <div class="two">
-      <dl>
-        <dt>Adresse</dt>
-        <dd>Collège Albert Camus<br>27 rue Pasteur<br>92270 Bois-Colombes</dd>
-        <dt>Téléphone</dt>
-        <dd><a href="tel:+33155669070">01 55 66 90 70</a></dd>
-        <dt>Courriel</dt>
-        <dd><a href="mailto:ce.0921779J@ac-versailles.fr">ce.0921779J@ac-versailles.fr</a></dd>
-      </dl>
-      <dl>
-        <dt>Site officiel</dt>
-        <dd><a href="https://clg-camus-bois-colombes.ac-versailles.fr/">Site officiel du collège</a></dd>
-      </dl>
-    </div>
-  </div>
-</section>
-
+  </section>
 </main>
 
 <footer>
