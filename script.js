@@ -44,7 +44,7 @@
     function step(ts) {
       start = start || ts;
       var p = Math.min((ts - start) / 1200, 1);
-      el.textContent = '≈ ' + Math.round(to * p);
+      el.textContent = (el.dataset.p || '') + Math.round(to * p) + (el.dataset.s || '');
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
@@ -182,6 +182,91 @@
         if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
       }, 30);
     }
+  }
+
+  /* ---------- Effets : barre de progression, bandeau, lumière des cartes ---------- */
+  var bar = document.createElement('div');
+  bar.id = 'progress';
+  document.body.appendChild(bar);
+  function progress() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+  }
+  addEventListener('scroll', progress, { passive: true });
+  progress();
+
+  var hero = document.querySelector('.hero');
+  if (hero) {
+    var words = ['Réussite', 'Respect', 'Culture', 'Citoyenneté', 'Excellence', 'Inclusion', 'Vivre ensemble', 'Orientation', 'pHARe'];
+    var one = words.map(function (w) { return '<span>' + w + '</span><span>✦</span>'; }).join('');
+    var mq = document.createElement('div');
+    mq.className = 'marquee';
+    mq.setAttribute('aria-hidden', 'true');
+    mq.innerHTML = '<div class="track">' + one + one + '</div>';
+    hero.insertAdjacentElement('afterend', mq);
+  }
+
+  [].forEach.call(document.querySelectorAll('.card.link'), function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* ---------- v4 : retour en haut, inclinaison des cartes, parallaxe, icône du thème, copie du courriel ---------- */
+  var topBtn = document.createElement('button');
+  topBtn.id = 'topbtn';
+  topBtn.type = 'button';
+  topBtn.setAttribute('aria-label', 'Retour en haut');
+  topBtn.textContent = '↑';
+  topBtn.addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.body.appendChild(topBtn);
+  addEventListener('scroll', function () { topBtn.classList.toggle('show', scrollY > 700); }, { passive: true });
+
+  [].forEach.call(document.querySelectorAll('.card.link'), function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 8 + 'deg');
+      c.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 8 + 'deg');
+    });
+    c.addEventListener('mouseleave', function () {
+      c.style.removeProperty('--rx');
+      c.style.removeProperty('--ry');
+    });
+  });
+
+  if (hero) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5) * 2);
+      hero.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5) * 2);
+    });
+  }
+
+  function themeIcon() {
+    if (!themeBtn) return;
+    var cur = root.getAttribute('data-theme');
+    var dark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+    themeBtn.textContent = dark ? '☀' : '☾';
+  }
+  themeIcon();
+  new MutationObserver(themeIcon).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  var mail = document.querySelector('#contact a[href^="mailto:"]');
+  if (mail) {
+    var cb = document.createElement('button');
+    cb.type = 'button';
+    cb.className = 'copy';
+    cb.textContent = 'Copier';
+    cb.addEventListener('click', function () {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+      navigator.clipboard.writeText(mail.textContent.trim()).then(function () {
+        cb.textContent = 'Copié ✓';
+        setTimeout(function () { cb.textContent = 'Copier'; }, 1800);
+      }, function () {});
+    });
+    mail.insertAdjacentElement('afterend', cb);
   }
 
   window.addEventListener('hashchange', route);
